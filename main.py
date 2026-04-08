@@ -24,6 +24,7 @@ def print_menu():
     print("3. Adaptive Run (ML Prediction Engine)")
     print("4. Compare All Algorithms")
     print("5. Exit")
+
     print("="*50)
 
 def get_user_processes():
@@ -31,6 +32,7 @@ def get_user_processes():
     print("1. Auto-generate random workload")
     print("2. Enter manually")
     choice = input("Enter choice (1/2): ").strip()
+
     
     if choice == '1':
         num = int(input("Enter number of processes to generate: "))
@@ -59,7 +61,7 @@ def run_adaptive():
         processes = get_user_processes()
         print("\n[ML Engine] Predicting optimal scheduler...")
         
-        best_algo = predict_best_algorithm(processes)
+        best_algo, optimal_quantum = predict_best_algorithm(processes)
         print(f"\n[✔️] ML Prediction: The optimal algorithm is >> {best_algo} <<")
         print("\nExecuting predicted algorithm...\n")
         
@@ -68,8 +70,7 @@ def run_adaptive():
         elif best_algo == "SJF":
             run_sjf(processes)
         elif best_algo == "RR":
-            quantum = int(input("Enter Time Quantum for RR (default 3): ") or "3")
-            run_rr(processes, quantum=quantum)
+            run_rr(processes, quantum=optimal_quantum)
         elif best_algo == "Priority":
             run_priority(processes)
         else:
